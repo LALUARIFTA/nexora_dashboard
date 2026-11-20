@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA — Enterprise Performance & Operations Suite</title>
+  <meta name="description" content="Nexora is a responsive dashboard template for sales, payments, and operations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/dashboard.css" />
+  <script defer src="./assets/js/demo-data.js"></script>
+  <script defer src="./assets/js/dashboard.js"></script>
+  <script defer src="./assets/js/workspace.js"></script>
+</head>
+<body class="h-screen overflow-hidden flex bg-[#F8FAFC] text-slate-900">
+
+  <!-- MOBILE SIDEBAR OVERLAY -->
+  <div id="mobileOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 hidden lg:hidden"></div>
+
+  <!-- LEFT SIDEBAR (Fixed 236px, Independent Scroll) -->
+  <aside id="sidebar" class="fixed lg:static invisible lg:visible inset-y-0 left-0 z-50 w-[236px] shrink-0 bg-white border-r border-slate-100 flex flex-col justify-between h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out motion-reduce:transition-none">
+
+    <!-- Brand Logo & Scrollable Accordion Menu -->
+    <div class="flex flex-col flex-1 overflow-y-auto px-4 pt-5 pb-3">
+      <div class="flex items-center justify-between px-1.5 mb-6">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('Dashboard')">
+          <div class="w-8 h-8 rounded-full bg-brand-900 flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
+              <path d="M5 18V6L12 13L19 6V18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="6" r="2" fill="#F59E0B"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-[17px] tracking-tight text-brand-900">NEXORA</span>
+        </div>
+        <button id="closeMobileNav" type="button" aria-label="Close navigation" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+
+      <!-- MENU GROUP -->
+      <div class="mb-5">
+        <p class="px-3 mb-2 text-[10px] font-bold tracking-[0.08em] text-slate-400 uppercase">MENU</p>
+        <nav id="navMenuGroup" class="space-y-0.5"></nav>
+      </div>
+
+      <!-- GENERAL GROUP -->
+      <div class="mb-4">
+        <p class="px-3 mb-2 text-[10px] font-bold tracking-[0.08em] text-slate-400 uppercase">GENERAL</p>
+        <nav id="navGeneralGroup" class="space-y-0.5"></nav>
+      </div>
+    </div>
+
+    <!-- Bottom Pinned Dark Profile Card -->
+    <div class="p-3.5 shrink-0">
+      <div class="relative rounded-2xl bg-brand-900 p-4 text-white overflow-hidden shadow-md">
+        <div class="pointer-events-none absolute -right-5 -top-6 w-24 h-24 rounded-full bg-brand-600/25"></div>
+        <div class="pointer-events-none absolute right-2 bottom-6 w-16 h-16 rounded-full bg-accent-500/15"></div>
+
+        <p id="sidebarOfficeLabel" class="text-[10px] font-medium text-indigo-200/80 relative z-10">Head Office</p>
+        <h4 id="sidebarUserName" class="text-[13.5px] font-bold text-white leading-snug mt-0.5 relative z-10">Elena Vance</h4>
+        <p id="sidebarUserRole" class="text-[11px] text-indigo-200/75 relative z-10">Administrator</p>
+
+        <button onclick="openModal('profileModal')" class="mt-3.5 w-full py-1.5 px-3 rounded-lg bg-white/12 hover:bg-white/20 text-white text-[11.5px] font-medium flex items-center justify-center gap-1.5 transition-colors relative z-10 border border-white/10">
+          <span>View Profile</span>
+          <span class="text-xs leading-none">→</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE COLUMN -->
+  <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
+
+    <!-- STICKY TOPBAR HEADER -->
+    <header class="sticky top-0 z-30 h-[68px] shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 sm:px-7 flex items-center justify-between gap-4">
+
+      <!-- Left: Mobile Hamburger + Search Input + Mail & Bell Popovers -->
+      <div class="flex items-center gap-3 sm:gap-5 flex-1">
+        <button id="openMobileNav" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <!-- Search Input with ⌘F -->
+        <div class="relative flex items-center w-full max-w-[270px]">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="Search task"
+            aria-label="Search reports and payments"
+            oninput="handleGlobalSearch(this.value)"
+            class="w-full bg-[#F8FAFC] hover:bg-slate-100/80 focus:bg-white text-[12.5px] text-slate-800 placeholder-slate-400 pl-9 pr-12 py-2 rounded-xl border border-slate-200/80 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15 transition-all"
+          />
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded-md absolute right-2.5 shadow-2xs">⌘ F</kbd>
+        </div>
+
+        <!-- Interactive Mail & Notification Buttons with Dropdown Popovers -->
+        <div class="relative hidden sm:flex items-center gap-1.5">
+          <!-- Mail Button -->
+          <div class="relative">
+            <button onclick="toggleTopPopover('mailPopover')" title="Messages" class="relative p-2 rounded-xl text-slate-500 hover:text-brand-900 hover:bg-slate-100/80 transition-colors">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <span id="mailUnreadDot" class="w-1.5 h-1.5 rounded-full bg-brand-600 absolute top-2 right-2"></span>
+            </button>
+
+            <div id="mailPopover" class="top-popover hidden absolute left-0 mt-2 w-80 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-4 z-50">
+              <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                <h4 class="text-[13px] font-bold text-slate-900">Inbox Tim Operasional</h4>
+                <button onclick="markPopoverRead('mail')" class="text-[11px] font-semibold text-brand-600 hover:underline">Tandai dibaca</button>
+              </div>
+              <div class="divide-y divide-slate-100 mt-1 text-[12px]">
+                <div class="py-2.5">
+                  <div class="flex justify-between font-semibold text-slate-900"><span>Marcus Chen (Finance)</span><span class="text-[10.5px] text-slate-400">10m lalu</span></div>
+                  <p class="text-slate-500 text-[11.5px] mt-0.5">Rekonsiliasi Net Sales MTD Oktober siap ditinjau.</p>
+                </div>
+                <div class="py-2.5">
+                  <div class="flex justify-between font-semibold text-slate-900"><span>Aria Sterling (Logistics)</span><span class="text-[10.5px] text-slate-400">1j lalu</span></div>
+                  <p class="text-slate-500 text-[11.5px] mt-0.5">2 batch pengiriman menunggu persetujuan vendor.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bell Button -->
+          <div class="relative">
+            <button onclick="toggleTopPopover('notifPopover')" title="Notifications" class="relative p-2 rounded-xl text-slate-500 hover:text-brand-900 hover:bg-slate-100/80 transition-colors">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+              </svg>
+              <span id="notifUnreadDot" class="w-1.5 h-1.5 rounded-full bg-accent-500 absolute top-2 right-2"></span>
+            </button>
+
+            <div id="notifPopover" class="top-popover hidden absolute left-0 mt-2 w-80 rounded-2xl bg-white border border-slate-200/90 shadow-xl p-4 z-50">
+              <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                <h4 class="text-[13px] font-bold text-slate-900">Notifikasi Sistem</h4>
+                <button onclick="markPopoverRead('notif')" class="text-[11px] font-semibold text-brand-600 hover:underline">Bersihkan</button>
+              </div>
+              <div class="space-y-2.5 mt-2.5 text-[11.5px]">
+                <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100 text-emerald-900">
+                  <b>Target Profit Tercapai:</b> Net Profit naik +5% dibanding bulan lalu.
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-100 text-amber-900">
+                  <b>Reminder Due Date:</b> Net Sales Report jatuh tempo pada Nov 26, 2024.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: User Profile -->
+      <div class="flex items-center gap-3 cursor-pointer group" onclick="openModal('profileModal')">
+        <img
+          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+          alt="Elena Vance"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%231E1B4B%22/><text x=%2250%22 y=%2258%22 font-size=%2238%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>EV</text></svg>';"
+          class="w-9 h-9 rounded-full object-cover ring-2 ring-slate-100 group-hover:ring-brand-600/40 transition-all shrink-0"
+        />
+        <div class="hidden md:block text-left leading-tight">
+          <p id="topbarUserName" class="text-[13px] font-bold text-slate-900 group-hover:text-brand-600 transition-colors">Elena Vance</p>
+          <p id="topbarUserEmail" class="text-[11px] text-slate-400 font-medium">elena@nexora.io</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SCROLLABLE WORKSPACE -->
+    <main id="mainScrollArea" class="flex-1 overflow-y-auto px-4 sm:px-7 py-6">
+
+      <!-- =================================================================== -->
+      <!-- VIEW A: PRIMARY DASHBOARD (1:1 VISUAL CLONE OF SCREENSHOT)          -->
+      <!-- =================================================================== -->
+      <div id="dashboardView" class="max-w-[1440px] mx-auto space-y-5">
+
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-stagger">
+          <div>
+            <h1 class="text-[22px] font-bold tracking-tight text-slate-900 leading-tight">Performance Summary</h1>
+            <p class="text-[12.5px] text-slate-500 mt-0.5">View your key profile performance metrics from the reporting.</p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button onclick="openReportModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-900 hover:bg-brand-800 active:scale-[0.99] text-white text-[12.5px] font-semibold shadow-xs transition-all">
+              <span>+</span>
+              <span>Add Report</span>
+            </button>
+            <button onclick="openModal('dataModal')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-700 text-[12.5px] font-semibold border border-slate-200/90 shadow-2xs transition-all">
+              <span>Import Data</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ROW 1: 4 KPI STAT CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- KPI 1: Dark Primary Card -->
+          <div class="animate-stagger delay-1 card-interactive rounded-2xl bg-brand-900 p-5 text-white relative overflow-hidden shadow-card">
+            <div class="pointer-events-none absolute -right-8 -bottom-10 w-32 h-32 rounded-full bg-brand-600/20"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-[12.5px] font-medium text-indigo-100/90">Net Profit</span>
+              <button onclick="openPaymentModal()" title="Tambah Transaksi Baru" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-xs transition-colors">
+                ↗
+              </button>
+            </div>
+            <div id="kpiNetProfit" class="text-[26px] font-bold tracking-tight mt-2.5 leading-none">$125,514.99</div>
+            <div class="mt-3.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/14 text-emerald-300 text-[11px] font-medium">
+                <span>↑</span>
+                <span>+5% than last month</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- KPI 2: Payments -->
+          <div class="animate-stagger delay-2 card-interactive rounded-2xl bg-white border border-slate-100 p-5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-[12.5px] font-medium text-slate-500">Payments</span>
+              <button onclick="scrollToPayments()" title="Lihat Tabel Payments" class="w-7 h-7 rounded-full bg-slate-100/80 hover:bg-brand-50 hover:text-brand-600 flex items-center justify-center text-slate-600 text-xs transition-colors">
+                ↗
+              </button>
+            </div>
+            <div id="kpiPaymentsCount" class="text-[25px] font-bold tracking-tight text-slate-900 mt-2.5 leading-none">31 Records</div>
+            <div class="mt-3.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-[11px] font-medium">
+                <span>↑</span>
+                <span>+3% Increased from last month</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- KPI 3: Running Sales -->
+          <div class="animate-stagger delay-3 card-interactive rounded-2xl bg-white border border-slate-100 p-5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-[12.5px] font-medium text-slate-500">Running Sales</span>
+              <button onclick="switchView('Order')" title="Buka Running Sales" class="w-7 h-7 rounded-full bg-slate-100/80 hover:bg-brand-50 hover:text-brand-600 flex items-center justify-center text-slate-600 text-xs transition-colors">
+                ↗
+              </button>
+            </div>
+            <div id="kpiRunningSales" class="text-[25px] font-bold tracking-tight text-slate-900 mt-2.5 leading-none">12</div>
+            <div class="mt-3.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-[11px] font-medium">
+                <span>↑</span>
+                <span>+6% Increased from last month</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- KPI 4: Pending -->
+          <div class="animate-stagger delay-4 card-interactive rounded-2xl bg-white border border-slate-100 p-5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="text-[12.5px] font-medium text-slate-500">Pending</span>
+              <button onclick="filterPaymentsByStatus('Pending')" title="Filter Status Pending" class="w-7 h-7 rounded-full bg-slate-100/80 hover:bg-amber-50 hover:text-amber-600 flex items-center justify-center text-slate-600 text-xs transition-colors">
+                ↗
+              </button>
+            </div>
+            <div id="kpiPendingCount" class="text-[25px] font-bold tracking-tight text-slate-900 mt-2.5 leading-none">2</div>
+            <div class="mt-3.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium">
+                <span>↑</span>
+                <span>On Hold</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: SALES SUMMARY CHART (6 COLS) + REPORTS LIST (6 COLS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Sales Summary -->
+          <div class="lg:col-span-6 animate-stagger delay-3 rounded-2xl bg-white border border-slate-100 p-5 shadow-card flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 class="text-[14px] font-bold text-slate-900">Sales Summary</h2>
+                <p id="salesSummaryTotal" class="text-[16px] font-extrabold text-slate-900 mt-0.5">$1,804.55</p>
+              </div>
+              <div id="timeframeSelector" class="inline-flex items-center gap-1 bg-slate-50 p-1 rounded-full border border-slate-100">
+                <button data-tf="1 Day" onclick="setChartTimeframe('1 Day')" class="tf-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-brand-900 text-white shadow-2xs transition-all">1 Day</button>
+                <button data-tf="1 Week" onclick="setChartTimeframe('1 Week')" class="tf-btn px-3 py-1 rounded-full text-[11px] font-medium text-slate-500 hover:text-slate-900 transition-all">1 Week</button>
+                <button data-tf="1 Month" onclick="setChartTimeframe('1 Month')" class="tf-btn px-3 py-1 rounded-full text-[11px] font-medium text-slate-500 hover:text-slate-900 transition-all">1 Month</button>
+                <button data-tf="1 Year" onclick="setChartTimeframe('1 Year')" class="tf-btn px-3 py-1 rounded-full text-[11px] font-medium text-slate-500 hover:text-slate-900 transition-all">1 Year</button>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-6 pb-2">
+              <div id="salesBarsContainer" class="grid grid-cols-7 gap-3 sm:gap-4 items-end h-[185px] px-1"></div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 mt-2 border-t border-slate-100/80 text-[11.5px] font-medium text-slate-500">
+              <span>September, 2024</span>
+              <span>October, 2024</span>
+            </div>
+          </div>
+
+          <!-- Right: Reports -->
+          <div class="lg:col-span-6 animate-stagger delay-4 rounded-2xl bg-white border border-slate-100 p-5 shadow-card flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 class="text-[14px] font-bold text-slate-900">Reports</h2>
+              <button onclick="openReportModal()" class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-slate-200 hover:border-brand-600 hover:text-brand-600 text-[11.5px] font-semibold text-slate-700 transition-colors">
+                <span>+ New</span>
+              </button>
+            </div>
+            <div id="reportsListContainer" class="space-y-2.5 flex-1 flex flex-col justify-center"></div>
+          </div>
+        </div>
+
+        <!-- ROW 3: PAYMENTS TABLE (6 COLS) + NET SALES MTD CALENDAR (6 COLS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-4">
+
+          <!-- Left: Payments CRUD Table -->
+          <div id="paymentsCardSection" class="lg:col-span-6 animate-stagger delay-5 rounded-2xl bg-white border border-slate-100 p-5 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <h2 class="text-[14px] font-bold text-slate-900">Payments</h2>
+                  <button id="bulkDeleteBtn" onclick="bulkDeletePayments()" class="hidden items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-semibold transition-colors">
+                    <span>Hapus Terpilih (<span id="selectedCountLabel">0</span>)</span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openPaymentModal()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-[11.5px] font-semibold transition-colors">
+                    <span>+ Add</span>
+                  </button>
+                  <button onclick="toggleFilterBar()" class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-slate-200 hover:border-slate-300 text-[11.5px] font-semibold text-slate-700 transition-colors">
+                    <span>+ Filter</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Collapsible Filter/Search/Sort Bar -->
+              <div id="paymentsFilterBar" class="hidden mb-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-wrap items-center gap-2">
+                <input
+                  id="paymentSearchInput"
+                  type="text"
+                  placeholder="Cari kode / nominal..."
+                  oninput="renderPaymentsTable()"
+                  class="flex-1 min-w-[130px] bg-white text-[11.5px] px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:border-brand-600"
+                />
+                <select id="paymentStatusFilter" onchange="renderPaymentsTable()" class="bg-white text-[11.5px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 focus:outline-none focus:border-brand-600">
+                  <option value="ALL">Semua Status</option>
+                  <option value="Completed">Completed</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Pending">Pending</option>
+                </select>
+                <select id="paymentSortSelect" onchange="renderPaymentsTable()" class="bg-white text-[11.5px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 focus:outline-none focus:border-brand-600">
+                  <option value="default">Urutan Default</option>
+                  <option value="cash-desc">Cash Tertinggi</option>
+                  <option value="cash-asc">Cash Terendah</option>
+                  <option value="date-desc">Tanggal Terbaru</option>
+                </select>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="text-[11px] font-medium text-slate-400 border-b border-slate-100">
+                      <th class="py-2 pl-1 pr-2 w-12">
+                        <input id="selectAllPayments" type="checkbox" onchange="toggleSelectAllPayments(this.checked)" class="w-3.5 h-3.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer" />
+                      </th>
+                      <th class="py-2 px-2 font-medium cursor-pointer hover:text-slate-700" onclick="cycleSort('date')">Date ⇅</th>
+                      <th class="py-2 px-2 font-medium cursor-pointer hover:text-slate-700" onclick="cycleSort('cash')">Cash ⇅</th>
+                      <th class="py-2 px-2 font-medium">Rounding</th>
+                      <th class="py-2 px-2 font-medium text-right">Status</th>
+                      <th class="py-2 pl-2 pr-1 font-medium text-right w-14">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="paymentsTableBody" class="divide-y divide-slate-100/80 text-[12.5px]"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="paymentsPagination" class="flex items-center justify-between pt-3 mt-2 border-t border-slate-100 text-[11px] text-slate-500"></div>
+          </div>
+
+          <!-- Right: Net Sales MTD Interactive Calendar -->
+          <div class="lg:col-span-6 animate-stagger delay-6 rounded-2xl bg-white border border-slate-100 p-5 shadow-card flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="text-[12px] font-semibold text-slate-700">Net Sales MTD</p>
+                <h3 id="mtdTotalAmount" class="text-[23px] font-extrabold tracking-tight text-slate-900 mt-0.5 leading-tight">$329,728.45</h3>
+                <p class="text-[11px] font-medium text-slate-400 mt-0.5">October 2024</p>
+              </div>
+              <div class="text-[11.5px] space-y-1 bg-slate-50/70 px-3 py-2 rounded-xl border border-slate-100">
+                <div class="flex items-center justify-between gap-5">
+                  <span class="text-slate-400 font-medium">Date:</span>
+                  <span id="selectedCalDateLabel" class="font-bold text-slate-800">October 17, 2024</span>
+                </div>
+                <div class="flex items-center justify-between gap-5">
+                  <span class="text-slate-400 font-medium">Amount :</span>
+                  <span id="selectedCalAmountLabel" class="font-bold text-slate-900">$18,434.76</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-slate-400 pb-2">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div id="calendarDaysGrid" class="grid grid-cols-7 gap-y-1 text-center text-[12px]"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- VIEW B: DYNAMIC DOMAIN SUB-MODULES                                  -->
+      <!-- =================================================================== -->
+      <div id="subModuleView" class="hidden max-w-[1440px] mx-auto space-y-5 pb-6"></div>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SLIDE-OVER DRAWER: REPORT DETAIL & CHECKLIST                            -->
+  <!-- ======================================================================= -->
+  <div id="reportDrawerBackdrop" onclick="closeReportDrawer()" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs transition-opacity">
+    <div onclick="event.stopPropagation()" class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl border-l border-slate-100 p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div>
+            <span id="drawerReportBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-brand-50 text-brand-700 mb-1">REPORT AUDIT</span>
+            <h3 id="drawerReportTitle" class="text-[18px] font-bold text-slate-900">Net Sales Report</h3>
+            <p id="drawerReportDue" class="text-[12px] text-slate-500 mt-0.5">Due date: Nov 26, 2024</p>
+          </div>
+          <button onclick="closeReportDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs">✕</button>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-[11px] text-slate-400 font-medium">Total Terverifikasi</p>
+            <p id="drawerVerifiedAmount" class="text-[17px] font-extrabold text-slate-900 mt-0.5">$125,514.99</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-[11px] text-slate-400 font-medium">Progres Audit</p>
+            <p id="drawerProgressPct" class="text-[17px] font-extrabold text-brand-600 mt-0.5">75%</p>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <h4 class="text-[12.5px] font-bold text-slate-900 mb-2.5">Checklist Verifikasi Laporan</h4>
+          <div id="drawerChecklistContainer" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+        <button id="drawerEditBtn" class="px-4 py-2 rounded-full border border-slate-200 hover:bg-slate-50 text-[12px] font-semibold text-slate-700">
+          ✎ Edit Report
+        </button>
+        <button onclick="exportReportSummary()" class="px-5 py-2 rounded-full bg-brand-900 hover:bg-brand-800 text-white text-[12px] font-semibold shadow-xs">
+          ↓ Export Laporan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT PAYMENT RECORD -->
+  <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="paymentModalTitle" class="text-[16px] font-bold text-slate-900">Tambah Payment Record</h3>
+        <button onclick="closeModal('paymentModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="paymentForm" onsubmit="savePaymentForm(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="editPaymentId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Kode Inisial</label>
+            <input id="payCodeInput" type="text" maxlength="2" required placeholder="F" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none uppercase" />
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Tanggal</label>
+            <input id="payDateInput" type="text" required placeholder="12/14/2024" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Cash ($)</label>
+            <input id="payCashInput" type="number" step="0.01" min="0" required placeholder="149.00" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Rounding ($)</label>
+            <input id="payRoundingInput" type="number" step="0.01" min="0" required placeholder="0.50" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Status Transaksi</label>
+          <select id="payStatusInput" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none bg-white">
+            <option value="Completed">Completed</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('paymentModal')" class="px-4 py-2 rounded-full text-[12.5px] font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-[12.5px] font-semibold bg-brand-900 hover:bg-brand-800 text-white shadow-xs">Simpan Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT REPORT -->
+  <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="reportModalTitle" class="text-[16px] font-bold text-slate-900">Buat Report Baru</h3>
+        <button onclick="closeModal('reportModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="reportForm" onsubmit="saveReportForm(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="editReportId" />
+        <div>
+          <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Judul Report</label>
+          <input id="repTitleInput" type="text" required placeholder="Q4 Margin Audit" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Due Date</label>
+            <input id="repDueInput" type="text" required placeholder="Dec 12, 2024" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Tema Warna Kartu</label>
+            <select id="repThemeInput" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none bg-white">
+              <option value="indigo">Royal Indigo</option>
+              <option value="sky">Sky Blue</option>
+              <option value="emerald">Emerald Mint</option>
+              <option value="amber">Amber Gold</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('reportModal')" class="px-4 py-2 rounded-full text-[12.5px] font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-[12.5px] font-semibold bg-brand-900 hover:bg-brand-800 text-white shadow-xs">Simpan Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT PRODUCT OR ENTITY -->
+  <div id="entityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="entityModalTitle" class="text-[16px] font-bold text-slate-900">Tambah Produk Baru</h3>
+        <button onclick="closeModal('entityModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="entityForm" onsubmit="saveProductForm(event)" class="mt-4 space-y-3.5">
+        <input type="hidden" id="editEntityId" />
+        <div>
+          <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Nama Produk / Layanan</label>
+          <input id="entNameInput" type="text" required placeholder="Nexora Enterprise Node" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Kategori</label>
+            <input id="entCatInput" type="text" required placeholder="Enterprise SaaS" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Harga ($)</label>
+            <input id="entPriceInput" type="number" step="0.01" min="0" required placeholder="299.00" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Jumlah Stok</label>
+            <input id="entStockInput" type="number" min="0" required placeholder="50" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">Status</label>
+            <select id="entStatusInput" class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none bg-white">
+              <option value="Active">Active</option>
+              <option value="Low Stock">Low Stock</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11.5px] font-semibold text-slate-700 mb-1">URL Gambar Produk (HD)</label>
+          <input id="entImgInput" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 text-[13px] rounded-xl border border-slate-200 focus:border-brand-600 focus:outline-none" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('entityModal')" class="px-4 py-2 rounded-full text-[12.5px] font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full text-[12.5px] font-semibold bg-brand-900 hover:bg-brand-800 text-white shadow-xs">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT / EXPORT / CSV & RESET DATA -->
+  <div id="dataModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-2xl w-full max-w-md p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-[16px] font-bold text-slate-900">Import & Export Data Workspace</h3>
+        <button onclick="closeModal('dataModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="mt-4 space-y-3.5 text-[12.5px] text-slate-600">
+        <p>Unggah file <b>.CSV</b> atau <b>.JSON</b> untuk mengimpor transaksi pembayaran secara massal ke tabel Dashboard.</p>
+
+        <label class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-brand-200 bg-brand-50/40 hover:bg-brand-50 cursor-pointer transition-colors">
+          <span class="text-[13px] font-bold text-brand-900">+ Pilih File CSV atau JSON</span>
+          <span class="text-[11px] text-slate-400 mt-0.5">Format CSV: code,date,cash,rounding,status</span>
+          <input type="file" accept=".csv,.json" onchange="handleFileImport(event)" class="hidden" />
+        </label>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="exportPaymentsCSV()" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold border border-slate-200 text-[12px] transition-colors">
+            ↓ Export CSV
+          </button>
+          <button onclick="exportDashboardJSON()" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-brand-900 font-semibold border border-slate-200 text-[12px] transition-colors">
+            ↓ Export JSON
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100">
+          <button onclick="resetAllData()" class="w-full py-2 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold border border-rose-200 transition-colors">
+            ↺ Reset Seluruh Data ke Default Awal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM DELETE -->
+  <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-2xl w-full max-w-sm p-6 text-center">
+      <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3 text-lg font-bold">!</div>
+      <h3 class="text-[16px] font-bold text-slate-900">Konfirmasi Penghapusan</h3>
+      <p id="confirmDeleteText" class="text-[12.5px] text-slate-500 mt-1">Apakah Anda yakin ingin menghapus item ini?</p>
+      <div class="flex items-center justify-center gap-2.5 mt-5">
+        <button onclick="closeModal('confirmDeleteModal')" class="px-4 py-2 rounded-full text-[12.5px] font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button id="confirmDeleteActionBtn" class="px-5 py-2 rounded-full text-[12.5px] font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-xs">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: USER PROFILE -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-2xl w-full max-w-sm overflow-hidden">
+      <div class="h-20 bg-brand-900 relative">
+        <button onclick="closeModal('profileModal')" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/15 text-white hover:bg-white/25 text-xs">✕</button>
+      </div>
+      <div class="px-6 pb-6 -mt-9 text-center">
+        <img
+          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+          alt="Elena Vance"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%231E1B4B%22/><text x=%2250%22 y=%2258%22 font-size=%2238%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>EV</text></svg>';"
+          class="w-[72px] h-[72px] rounded-full object-cover mx-auto ring-4 ring-white shadow-md"
+        />
+        <h3 class="text-[16px] font-bold text-slate-900 mt-2.5">Elena Vance</h3>
+        <p class="text-[12px] text-slate-500">Administrator • Head Office</p>
+        <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-100 text-left text-[12px] space-y-1.5">
+          <div class="flex justify-between"><span class="text-slate-400">Email:</span><span class="font-semibold text-slate-800">elena@nexora.io</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Workspace:</span><span class="font-semibold text-slate-800">NEXORA Global HQ</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Status:</span><span class="font-semibold text-emerald-600">● Active Session</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+</body>
+</html>

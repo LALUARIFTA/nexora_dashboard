@@ -1,0 +1,15 @@
+{
+  "name": "nexora-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static sales and operations dashboard template",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tailwindcss -i ./assets/css/dashboard.css -o ./dist/assets/css/dashboard.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}
