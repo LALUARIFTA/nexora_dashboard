@@ -1,5 +1,7 @@
 # Nexora Dashboard
 
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+
 A responsive dashboard template for tracking sales, payments, and operations. The demo runs in the browser without a backend, account, or API key.
 
 [Open the live demo](https://laluarifta.github.io/nexora_dashboard/)
